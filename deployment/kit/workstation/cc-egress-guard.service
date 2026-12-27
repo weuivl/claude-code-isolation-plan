@@ -1,0 +1,35 @@
+[Unit]
+Description=Claude Code isolated egress guard
+Requires=cc-lock.service
+After=cc-lock.service local-fs.target systemd-sysctl.service
+
+[Service]
+Type=simple
+
+User=root
+Group=root
+
+ExecStartPre=/usr/sbin/nft -f /opt/cc-isolation/lock.nft
+
+ExecStart=/usr/bin/python3 -I -u /opt/cc-isolation/guard.py monitor
+
+ExecStopPost=-/usr/sbin/ip link set dev enp0s3 down
+ExecStopPost=/usr/sbin/nft -f /opt/cc-isolation/lock.nft
+
+Restart=no
+TimeoutStopSec=15
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+
+CapabilityBoundingSet=CAP_NET_ADMIN
+
+RestrictAddressFamilies=AF_UNIX AF_INET AF_NETLINK
+
+StandardOutput=journal
+StandardError=journal
