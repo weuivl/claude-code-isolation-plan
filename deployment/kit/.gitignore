@@ -1,0 +1,80 @@
+# Real configuration
+site.toml
+*.private.toml
+*.local.toml
+
+# Environment data
+.env
+.env.*
+*.env
+
+# Authentication material
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+*.secret
+*.credentials
+credentials/
+secrets/
+private/
+
+# Network provider data
+wg*.conf
+wireguard-private/
+config.xml
+config-*.xml
+opnsense-backup/
+
+# Application data
+.claude/
+.claude.json
+.auth/
+
+# Virtual machines and installation media
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.vbox
+*.vbox-prev
+*.sav
+*.iso
+*.img
+
+# Logs
+*.log
+*.pcap
+*.pcapng
+logs/
+captures/
+
+# Test results
+acceptance-results/
+evidence/
+private-reports/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Backups
+backup/
+backups/
+*.bak
+*.tmp
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local package outputs
+dist/
+*.zip
+*.tar.gz
