@@ -1,0 +1,27 @@
+[Unit]
+Description=Claude Code initial offline firewall
+DefaultDependencies=no
+After=local-fs.target systemd-sysctl.service
+Before=network-pre.target networking.service shutdown.target
+Wants=network-pre.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+
+ExecStart=-/usr/sbin/ip link set dev enp0s3 down
+ExecStart=/usr/sbin/nft -f /opt/cc-isolation/lock.nft
+
+RemainAfterExit=yes
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+CapabilityBoundingSet=CAP_NET_ADMIN
+
+RestrictAddressFamilies=AF_UNIX AF_INET AF_NETLINK
+
+[Install]
+WantedBy=sysinit.target
