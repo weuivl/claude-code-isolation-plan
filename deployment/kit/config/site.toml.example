@@ -1,0 +1,30 @@
+# Claude Code Isolation Kit
+# v0.2.0-alpha.1
+# All external addresses are documentation placeholders.
+
+[policy]
+approved = false
+gateway_reviewed = false
+fixed_egress_enforced = false
+
+[workstation]
+interface = "enp0s3"
+address = "192.168.233.2"
+gateway = "192.168.233.1"
+prefix = 29
+uid = 0
+
+[network]
+dns = "192.0.2.53"
+expected_egress = "192.0.2.100"
+https_destinations = []
+
+[observer]
+hostname = "observer.example.invalid"
+address = "198.51.100.10"
+
+[health]
+interval = 8
+timeout = 4
+lease = 30
+successes = 2
